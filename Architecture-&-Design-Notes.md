@@ -116,10 +116,6 @@ Note that even in package structure mode, nested classes will be in the same fil
 
 In single file mode, all classes will be written to a single dart file, and renamed if required.
 
-There are 2 separate writer classes ([FilesWriter](../blob/main/jnigen/lib/src/writers/files_writer.dart) and [SingleFileWriter](../blob/main/jnigen/lib/src/single_file_writer.dart)) for each strategy. They descend from same abstract class and share some code.
-
-Similarly, for both binding types, (`c_based` and `pure_dart`), there are `BindingsGenerator` subclasses which provide an identical interface. The pre and post import boilerplates differ based on binding type, which is provided by overridden methods.
-
 ### Resolution
 A method signature, or a class declaration (in form of an `extends` clause), can refer to other classes. If the class is included in the same `jnigen` config, the generated code should refer to that class. Otherwise it should fall back to `JObject`.
 
@@ -137,7 +133,7 @@ The resolution process is different for single-file and package-structured bindi
 5. return pathToCommon + pathToDestFromCommon
 ```
 
-The implementation in [files_writer.dart](../blob/main/jnigen/lib/src/writers/files_writer.dart) is slightly different from the above abstract description.
+The implementation in [dart_generator.dart](../blob/main/jnigen/lib/src/bindings/dart_generator.dart) is slightly different from the above abstract description.
 
 Interop with other `jnigen` bindings, by generating a YAML symbols file is planned. [#72](https://github.com/dart-lang/jnigen/issues/72). This should follow the same design as implemented in `ffigen`.
 
